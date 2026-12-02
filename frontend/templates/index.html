@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Highlighter Production Line</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="dashboard">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">SRH · AUTOMATED PRODUCTION</p>
+        <h1>Highlighter Pen Line</h1>
+        <p class="subtitle">Machine overview and production control</p>
+      </div>
+      <div id="state-badge" class="state-badge stopped">
+        <span class="state-dot"></span>
+        <span id="machine-state">STOPPED</span>
+      </div>
+    </header>
+
+    <section class="panel controls-panel" aria-labelledby="controls-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">CONTROL</p>
+          <h2 id="controls-title">Machine controls</h2>
+        </div>
+        <p id="control-message" class="control-message" aria-live="polite"></p>
+      </div>
+      <div class="button-row">
+        <button id="start-button" class="button button-start" type="button">Start</button>
+        <button id="stop-button" class="button button-stop" type="button">Stop</button>
+        <button id="reset-button" class="button button-reset" type="button">Reset</button>
+      </div>
+    </section>
+
+    <section class="metric-grid" aria-label="Production metrics">
+      <article class="panel metric-card">
+        <p class="metric-label">Total produced</p>
+        <p id="total-produced" class="metric-value">0</p>
+        <p class="metric-note">Highlighters completed</p>
+      </article>
+      <article class="panel metric-card">
+        <p class="metric-label">Accepted</p>
+        <p id="accepted-count" class="metric-value accepted-text">0</p>
+        <p class="metric-note">Passed all stations</p>
+      </article>
+      <article class="panel metric-card">
+        <p class="metric-label">Defective</p>
+        <p id="defective-count" class="metric-value defective-text">0</p>
+        <p class="metric-note">Rejected products</p>
+      </article>
+    </section>
+
+    <section class="detail-grid">
+      <article class="panel detail-card">
+        <p class="eyebrow">LINE STATUS</p>
+        <h2>Current station</h2>
+        <p id="current-station" class="detail-value">Idle</p>
+      </article>
+      <article class="panel detail-card">
+        <p class="eyebrow">MACHINE HEALTH</p>
+        <h2>Temperature</h2>
+        <p class="detail-value"><span id="temperature">25.0</span><span class="unit">°C</span></p>
+        <form id="temperature-form" class="temperature-form">
+          <label for="temperature-input">Set simulated temperature</label>
+          <div class="temperature-input-row">
+            <input id="temperature-input" type="number" step="0.1" value="25">
+            <button class="button button-small" type="submit">Set</button>
+          </div>
+          <span class="hint">Above 80°C triggers an overheating fault.</span>
+        </form>
+      </article>
+    </section>
+
+    <section id="message-panel" class="panel message-panel message-none" aria-live="polite">
+      <div class="message-icon" aria-hidden="true">i</div>
+      <div>
+        <p id="message-heading" class="eyebrow">LATEST EVENT</p>
+        <p id="latest-message" class="message-text">No defects or machine faults recorded.</p>
+      </div>
+    </section>
+    <footer>Updates automatically every second · Product defects do not stop the machine</footer>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</body>
+</html>
