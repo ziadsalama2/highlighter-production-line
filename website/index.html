@@ -137,7 +137,7 @@
           <p>This SRH Advanced Programming Project models an automated highlighter pen line as a sequence of four manufacturing stations. Each simulated product receives a unique sequential ID and passes every station.</p>
           <p>At each station, the Python backend applies an independent random defect check. A highlighter is accepted only when no defects are found; otherwise it is rejected with the station and reason recorded.</p>
           <p>A Flask Human Machine Interface lets an operator start, stop, and reset the machine, watch production counters, and adjust a simulated temperature. Temperatures above 80°C trigger a machine fault, separate from product defects.</p>
-          <p>The Flask application writes timestamped machine and production events to InfluxDB. Grafana is provisioned with an InfluxDB data source; the dashboard itself is not included in the current project files. This public page is a static showcase, not a live control panel.</p>
+          <p>The Flask application writes timestamped machine and production events to InfluxDB, which Grafana reads through its provisioned data source. The dashboard image on this page is a point-in-time screenshot; this public site is not a live control panel.</p>
         </div>
         <div class="overview-strip reveal" aria-label="Project behavior">
           <div><span class="strip-number">01—04</span><span>Fixed station sequence</span></div>
@@ -223,13 +223,8 @@
         </div>
         <div class="screenshot-frame reveal">
           <div class="screenshot-window-bar"><span></span><span></span><span></span><p>HMI SCREENSHOT</p></div>
-          <div class="screenshot-placeholder" role="img" aria-label="Placeholder for a real screenshot of the Flask HMI">
-            <div class="placeholder-icon" aria-hidden="true"><span>▧</span></div>
-            <p class="placeholder-label">HMI SCREENSHOT PLACEHOLDER</p>
-            <p>Replace this panel with your own capture.<br><code>hmi-screenshot.png</code></p>
-            <span class="placeholder-badge">NOT A LIVE VIEW</span>
-          </div>
-          <p class="screenshot-caption">Place your screenshot beside <code>index.html</code> as <code>hmi-screenshot.png</code> in both <code>website/</code> and <code>docs/</code>.</p>
+          <img class="screenshot-image" src="./images/hmi-screenshot.webp" alt="Flask HMI showing the machine stopped, 20 highlighters produced, 15 accepted, 5 defective, and a temperature of 25 degrees Celsius." width="1593" height="768" loading="lazy" decoding="async">
+          <p class="screenshot-caption">Local Flask HMI capture: machine controls, production totals, current station, and simulated temperature.</p>
         </div>
       </div>
     </section>
@@ -243,7 +238,7 @@
           </div>
           <span class="integration-status"><i></i> InfluxDB data source provisioned</span>
         </div>
-        <p class="monitoring-intro reveal">The backend writes these event fields to the <code>production_line</code> measurement. The Grafana data source is configured, but a dashboard is not present in the current project files. The items below describe stored signals—not live values.</p>
+        <p class="monitoring-intro reveal">The backend writes these event fields to the <code>production_line</code> measurement. The screenshot below shows the current Grafana dashboard; its panel definitions are not provisioned in the project files. The items below describe stored signals—not live values.</p>
         <div class="signal-grid reveal" aria-label="Production fields written for monitoring">
           <div class="signal-card"><span class="signal-icon" aria-hidden="true">°</span><span>Machine temperature</span><small>°C</small></div>
           <div class="signal-card"><span class="signal-icon" aria-hidden="true">∑</span><span>Total produced</span><small>Count</small></div>
@@ -257,18 +252,13 @@
         <div class="grafana-showcase reveal">
           <div class="screenshot-frame grafana-frame">
             <div class="screenshot-window-bar"><span></span><span></span><span></span><p>GRAFANA DASHBOARD</p></div>
-            <div class="screenshot-placeholder grafana-placeholder" role="img" aria-label="Placeholder for a real Grafana dashboard screenshot">
-              <div class="placeholder-icon" aria-hidden="true"><span>▥</span></div>
-              <p class="placeholder-label">GRAFANA SCREENSHOT PLACEHOLDER</p>
-              <p>Dashboard panels have not been added yet.<br><code>grafana-dashboard.png</code></p>
-              <span class="placeholder-badge">PLACEHOLDER ONLY</span>
-            </div>
-            <p class="screenshot-caption">When ready, place your real capture beside <code>index.html</code> as <code>grafana-dashboard.png</code> in both <code>website/</code> and <code>docs/</code>.</p>
+            <img class="screenshot-image" src="./images/grafana-screenshot.webp" alt="Grafana dashboard showing machine state, production totals, a temperature chart, an overheating fault message, and a defect reason." width="1596" height="768" loading="lazy" decoding="async">
+            <p class="screenshot-caption">Grafana dashboard capture: machine state, production totals, temperature trend, fault message, and defect reason.</p>
           </div>
           <div class="grafana-copy">
             <p class="eyebrow">OBSERVABILITY LAYER</p>
             <h3>From machine events<br>to time-series data.</h3>
-            <p>InfluxDB stores timestamped snapshots and event text. Grafana’s provisioned data source targets the InfluxDB service inside the Docker network. Dashboard panels can be created as the next project step.</p>
+            <p>InfluxDB stores timestamped snapshots and event text. Grafana reads from the InfluxDB service inside the Docker network. This screenshot is a static capture, not a live feed from the website.</p>
             <div class="endpoint-card"><span>Grafana on host</span><strong>localhost:3001</strong><span>InfluxDB data source</span><strong>http://influxdb:8086</strong></div>
           </div>
         </div>
